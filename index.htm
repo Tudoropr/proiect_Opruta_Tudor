@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Despre mine</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        .profile {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            border: 4px solid #2c3e50;
+            opacity: 1;
+            transition: all 0.5s ease;
+        }
+
+        section {
+            margin: 20px auto;
+            width: 60%;
+            text-align: left;
+        }
+
+        button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #2980b9;
+        }
+    </style>
+</head>
+
+<body>
+    <h1 id="nume">Popescu Andrei</h1>
+    <img id="poza" src="poza_initiala.jpg" alt="Profil" class="profile">
+
+    <section id="educatie">
+        <h2>Educație și pasiuni</h2>
+        <p>Sunt student la Facultatea de Informatică, pasionat de dezvoltarea web și tehnologie.</p>
+    </section>
+
+    <button onclick="altaViata()">Alta viață</button>
+
+    <script>
+        function altaViata() {
+            // 1️⃣ Modificare nume -> funcție și locul de muncă visat
+            document.getElementById("nume").innerText = "Andrei Popescu – Software Engineer la Google";
+
+            // 2️⃣ Modificare secțiune educație/pasiuni
+            document.getElementById("educatie").innerHTML = `
+                <h2>Realizări și experiențe viitoare</h2>
+                <p>După absolvire, mi-am dorit să lucrez în dezvoltarea de aplicații web scalabile 
+                și să particip la proiecte open-source internaționale. În timpul facultății, 
+                am câștigat competiții de programare și am contribuit la comunitatea IT prin workshop-uri.</p>
+            `;
+
+            // 3️⃣ Schimbare imagine de profil
+            document.getElementById("poza").src = "poza_alternativa.jpg";
+
+            // 4️⃣ Modificare stil pagină (culoare fundal, text)
+            document.body.style.backgroundColor = "#1b263b";
+            document.body.style.color = "#f1f1f1";
+
+            // 5️⃣ Modificare stil imagine (opacitate + margini)
+            const img = document.getElementById("poza");
+            img.style.opacity = "0.85";
+            img.style.border = "6px solid #f39c12";
+
+            // Butonul poate fi dezactivat sau schimbat pentru claritate
+            const btn = document.querySelector("button");
+            btn.innerText = "Viața alternativă activată ✔";
+            btn.style.backgroundColor = "#27ae60";
+            btn.disabled = true;
+        }
+    </script>
+</body>
+</html>
